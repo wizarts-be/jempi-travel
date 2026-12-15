@@ -11,7 +11,13 @@ Per wijziging: pagina, sectie, wat er verandert en de waarde of het bestand.
 
 - **Home › Hero**: achtergrondfoto 50% donkerder, zodat de witte tekst WCAG AA haalt. Waarde: `filter: brightness(.5)` op `.home-hero__img`; scrim-gradient ongewijzigd. Gemeten contrast tekst/foto (5e percentiel): eyebrow 6.3:1, titel 5.6:1, intro 5.1:1 (desktop, laptop, mobiel). (bestand: `theme/styles.css`)
 - **Home › Hero › Zoekbalk**: zoekbalk (Bestemming / Thema / Wanneer) loopt nu van de linker- tot de rechtermarge van de inhoud, gelijk met logo, herotekst en de knop "Maak een afspraak". Vroeger max. 980px breed en gecentreerd. Waarde: `.travel-search { width: calc(min(var(--maxw), 100%) - (var(--pad) * 2)) }`; op mobiel is de aparte breedte `calc(100% - 32px)` geschrapt, zodat ook daar de marge `--pad` geldt. (bestand: `theme/styles.css`)
-- **Home › USP-balk onder de hero**: de getallen 01–04 zijn vervangen door icoontjes uit **Phosphor Icons, gewicht Light** (MIT-licentie, phosphoricons.com). Persoonlijk advies = `chats-circle`, 100% op maat = `compass`, Zorgeloos van A tot Z = `lifebuoy`, Ervaren sinds 1976 = `medal`. Inline SVG met `aria-hidden="true"`, 40×40px, kleur `var(--blue)`. De CSS-regel `.usp-strip span` is vervangen door `.usp-strip .usp-icon`. (bestanden: `index.html`, `theme/styles.css`)
+- **Home › "Waarom je droomreis boeken met Jempi Travel?"** (vervangt de USP-balk onder de hero en de versie met de getallen 01–04): reden van de klant: de opbouw met grote getallen 01–04 in vier kolommen is dezelfde als op reizenmeyers.be. Nieuwe opbouw:
+  - Links de eyebrow "Waarom Jempi" en de titel (t-h2, "Jempi Travel?" cursief); de titel blijft op desktop staan tijdens het scrollen (`position: sticky; top: 140px`).
+  - Rechts de vier redenen in een raster van 2×2. Elke reden heeft een icoon in een ronde beige badge (64px, icoon 30px, kleur `--choc`), daaronder titel (t-h4) en tekst (16px, `--choc-80`). Geen getallen, geen lijnen.
+  - Iconen uit **Phosphor Icons, Light** (MIT, phosphoricons.com): Zorgeloos van A tot Z = `lifebuoy`, Bijzondere bestemmingen = `globe-hemisphere-west`, Kennis & ervaring = `medal`, De persoonlijke toets = `chats-circle`. Inline SVG met `aria-hidden="true"`.
+  - Teksten: die van de klant, ongewijzigd, op één em-dash na ("tropische rust: wij bezorgen…").
+  - ≤980px: titel boven de redenen (2 kolommen). ≤560px: 1 kolom.
+  - Klassen: `.why`, `.why__grid`, `.why__head`, `.why__list`, `.why__item`, `.why__icon`. `.usp-strip` is geschrapt. (bestanden: `index.html`, `theme/styles.css`)
 - **Hele site › Em-dashes (—) verwijderd**: alle 646 em-dashes zijn weg, in alle pagina's, `scripts/site.js` en `theme/styles.css`. Regels:
   - Breadcrumbs: `Home — Bestemmingen` wordt `Home / Bestemmingen`.
   - Paginatitels (`<title>`): `Amalfikust — Jempi Travel` wordt `Amalfikust | Jempi Travel`.
