@@ -41,7 +41,5 @@ Per wijziging: pagina, sectie, wat er verandert en de waarde of het bestand.
   - ≤980px: 2×2. ≤560px: 1 kolom.
   - Sectie: `<section class="usp-mini bg-cream" id="waarom">`. Klassen: `.usp-mini`, `.usp-mini__list`, `.usp-mini__item`, `.usp-mini__title`. Best één herbruikbaar blok in het CMS, zodat het op elke bestemming hetzelfde is. (bestanden: `bestemming-*.html`, `theme/styles.css`)
 
-## Gevonden, nog niet aangepast
-
-- **Home › Hero › Zoekbalk (mobiel ≤760px)**: de zoekbalk wordt 632px hoog en ligt over de titel en de intro. Oorzaak: `.travel-search label { flex: 1 1 180px }` geeft elk veld in de kolomlayout 180px hoogte.
-- **Home › Hero › Zoekbalk (reduced motion)**: met "beweging beperken" aan staat de zoekbalk niet meer gecentreerd. Oorzaak: `.reveal { transform: none !important }` in de reduced-motion-regel overschrijft `translateX(-50%)`.
+- **Home › Hero › Zoekbalk (mobiel ≤760px), bugfix**: de zoekbalk werd 632px hoog en lag over de titel en de intro, omdat `.travel-search label { flex: 1 1 180px }` in de kolomlayout elk veld 180px hoog maakte. Nu op mobiel `.travel-search label { flex: 0 0 auto; }`: elk veld is zo hoog als zijn inhoud. (bestand: `theme/styles.css`)
+- **Home › Hero › Zoekbalk (reduced motion), bugfix**: met "beweging beperken" aan stond de zoekbalk niet gecentreerd, omdat `.reveal { transform: none !important }` de `translateX(-50%)` overschreef. Nu gecentreerd zonder transform: `left: 0; right: 0; margin-inline: auto;` (breedte ongewijzigd). De regels `.travel-search.reveal { transform: translate(-50%, 22px) }` en `.travel-search.reveal.is-in { transform: translateX(-50%) }` zijn geschrapt; de gewone `.reveal`-animatie doet de rest. (bestand: `theme/styles.css`)
