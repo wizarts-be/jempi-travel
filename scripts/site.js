@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Jempi Travel — shared behaviour
+   Jempi Travel: shared behaviour
    - Injects the shared header (nav) and footer into every page
    - Sticky-nav colour state on scroll
    - Mobile menu + promo bar
@@ -9,7 +9,7 @@
 
    NOTE FOR WORDPRESS: the HEADER_HTML / FOOTER_HTML strings below map 1:1 to
    header.php / footer.php. The active menu item is taken from
-   <body data-page="..."> — in WP this becomes a body_class() / menu check.
+   <body data-page="...">: in WP this becomes a body_class() / menu check.
    ========================================================================== */
 
 (function () {
@@ -23,7 +23,7 @@
     { key: 'over-ons',     label: 'Over ons',     href: 'over-ons.html' }
   ];
 
-  /* Thema's submenu — mirrors the sections on themas.html.
+  /* Thema's submenu: mirrors the sections on themas.html.
      Boutique Cruises has its own detail page; the rest deep-link to a
      section anchor on themas.html (ids added in that file). */
   var THEME_ITEMS = [
@@ -98,7 +98,7 @@
     return '' +
     '<div class="nav-wrap">' +
       '<div class="promo" data-promo>' +
-        '<span>\u2736&nbsp;&nbsp;Infoavond \u2018Verre Reizen 2026\u2019 — donderdag 26 juni, 19u in ons kantoor.&nbsp;&nbsp;' +
+        '<span>\u2736&nbsp;&nbsp;Infoavond \u2018Verre Reizen 2026\u2019 - donderdag 26 juni, 19u in ons kantoor.&nbsp;&nbsp;' +
         '<a href="index.html#agenda">Schrijf je in</a></span>' +
         '<button class="promo__close" data-promo-close aria-label="Sluiten">\u00d7</button>' +
       '</div>' +
@@ -131,17 +131,17 @@
         (active === 'nieuwsbrief' ? '' : '<div class="footer__top">' +
           '<div>' +
             '<h3>Blijf dromen, <em>ook thuis</em></h3>' +
-            '<p>Reisinspiratie, exclusieve aanbiedingen en uitnodigingen — recht in je inbox. Kies wat je wil ontvangen.</p>' +
+            '<p>Reisinspiratie, exclusieve aanbiedingen en uitnodigingen, recht in je inbox. Kies wat je wil ontvangen.</p>' +
           '</div>' +
           '<div>' +
             '<a class="btn btn--light" href="nieuwsbrief.html">Schrijf je in <span class="arrow">→</span></a>' +
-            '<p class="nl-fine" style="margin-top:16px;">Inschrijven op onze nieuwsbriefpagina — dubbele opt-in, uitschrijven kan altijd.</p>' +
+            '<p class="nl-fine" style="margin-top:16px;">Inschrijven op onze nieuwsbriefpagina. Dubbele opt-in, uitschrijven kan altijd.</p>' +
           '</div>' +
         '</div>') +
         '<div class="footer__cols">' +
           '<div class="footer__brand">' +
             '<img src="assets/logo/jempi/SVG/logo_licht.svg" alt="Jempi Travel" style="filter:brightness(0) invert(1);">' +
-            '<p>Reisbureau met ziel sinds 1976. Gelukkige klanten wiens reisdromen werkelijkheid worden — in alle veiligheid en vertrouwen.</p>' +
+            '<p>Reisbureau met ziel sinds 1976. Gelukkige klanten wiens reisdromen werkelijkheid worden, in alle veiligheid en vertrouwen.</p>' +
             '<div class="social">' +
               '<a href="https://www.instagram.com/jempi.travel/" target="_blank" rel="noopener" aria-label="Volg Jempi Travel op Instagram">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>' +
@@ -182,7 +182,7 @@
           '</div>' +
         '</div>' +
         '<div class="footer__bottom">' +
-          '<span>\u00a9 ' + year + ' Jempi Travel — alle rechten voorbehouden</span>' +
+          '<span>\u00a9 ' + year + ' Jempi Travel. Alle rechten voorbehouden</span>' +
           '<div class="legal"><a href="#">Privacy</a><a href="#">Algemene voorwaarden</a><a href="https://www.instagram.com/jempi.travel/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jempi.reizen/" target="_blank" rel="noopener">Facebook</a></div>' +
         '</div>' +
       '</div>' +
@@ -347,7 +347,7 @@
       e.preventDefault();
       form.outerHTML =
         '<div class="nl-thanks"><p>Bedankt! \u2736</p>' +
-        '<p>Check je inbox om je inschrijving te bevestigen — zo weten we zeker dat jij het bent.</p></div>';
+        '<p>Check je inbox om je inschrijving te bevestigen. Zo weten we zeker dat jij het bent.</p></div>';
     });
     });
   }
