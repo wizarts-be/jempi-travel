@@ -29,6 +29,17 @@ Per wijziging: pagina, sectie, wat er verandert en de waarde of het bestand.
   - Footer (site.js): `© 2026 Jempi Travel. Alle rechten voorbehouden`.
   - Developer: overal waar copy in het CMS staat dezelfde tekst gebruiken; `git diff` van deze wijziging toont elke zin.
 - **Bestemmingen › Grid met bestemmingen**: alle kaarten zijn even hoog, in de verhouding 4:5 (staand), zoals de vroegere "tall"-kaarten. Vroeger: deels 1:1, deels 4:5. Waarde: `.dest-card { aspect-ratio: 4 / 5 }` en `.inspo-card { aspect-ratio: 4 / 5 }` (de donkere kaart "Laat je verhalen leiden"). De modifier `.dest-card--tall` heeft geen eigen stijl meer; de klasse in de HTML mag blijven of weg. (bestand: `theme/styles.css`)
+- **Bestemming (alle detailpagina's) › USP-strook "Waarom Jempi" (nieuw)**: korte versie van de vier USP's van de homepage, onderaan elke bestemmingspagina tussen "Andere reizen" en de CTA-band met foto. Bewust kort, omdat ze op elke detailpagina staat; de volledige teksten blijven op de homepage. Op staging staat op de detailpagina's nog de oude, lange versie met 01–04 en een em-dash: die vervangen door deze strook.
+  - Eén rij van vier items. Per item: blauw icoon links (30px, `--blue`), rechts de titel (display-font, `clamp(17px, 1.4vw, 19px)`, `--choc`) met daaronder één korte zin (14.5px, `--choc-80`). Geen eyebrow, geen getallen, geen lijnen tussen de items.
+  - Korte zinnen (uit de tekst van de klant gehaald):
+    - Zorgeloos van A tot Z: "Jempi organiseert, jij geniet."
+    - Bijzondere bestemmingen: "Van dichtbij tot rond de wereld."
+    - Kennis & ervaring: "Reisexperten, elk in hun eigen regio."
+    - De persoonlijke toets: "Samen zoeken we de reis die bij jou past."
+  - Iconen uit **Streamline Plump, line** (streamlinehq.com), bewust een andere set dan op de homepage: Zorgeloos van A tot Z = `beach`, Bijzondere bestemmingen = `earth-1`, Kennis & ervaring = `star-medal`, De persoonlijke toets = `chat-two-bubbles-oval`. Inline SVG, `stroke="currentColor"`, `aria-hidden="true"`. Licentie CC BY 4.0: vermelding van Streamline nodig (bv. in de footer of colofon), of een Streamline-licentie.
+  - Achtergrond cream, lijn erboven (`1px solid var(--choc-08)`), padding `clamp(32px, 4vw, 48px)` boven en onder.
+  - ≤980px: 2×2. ≤560px: 1 kolom.
+  - Sectie: `<section class="usp-mini bg-cream" id="waarom">`. Klassen: `.usp-mini`, `.usp-mini__list`, `.usp-mini__item`, `.usp-mini__title`. Best één herbruikbaar blok in het CMS, zodat het op elke bestemming hetzelfde is. (bestanden: `bestemming-*.html`, `theme/styles.css`)
 
 ## Gevonden, nog niet aangepast
 

@@ -641,6 +641,18 @@ b, strong { font-weight: 700; }
 .why__icon svg { width: 30px; height: 30px; }
 .why__item h3 { margin-top: 20px; }
 .why__item p { font-size: 16px; line-height: 1.65; color: var(--choc-80); margin-top: 10px; }
+/* korte USP-strook op de detailpagina's (bestemming-*). Iconen: Streamline Plump, line (CC BY 4.0) */
+.usp-mini { padding: clamp(32px, 4vw, 48px) 0; border-top: 1px solid var(--choc-08); }
+.usp-mini__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px clamp(20px, 3vw, 40px);
+}
+.usp-mini__item { display: flex; align-items: flex-start; gap: 14px; }
+.usp-mini__item svg { flex: 0 0 auto; width: 30px; height: 30px; color: var(--blue); }
+.usp-mini__title { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.25; }
+.usp-mini__item p { font-size: 14.5px; line-height: 1.5; color: var(--choc-80); margin-top: 4px; }
 .gift-card {
   position: relative;
   aspect-ratio: 5/4;
@@ -763,6 +775,7 @@ b, strong { font-weight: 700; }
   .values-grid { grid-template-columns: repeat(2, 1fr); }
   .why__grid { grid-template-columns: 1fr; }
   .why__head { position: static; }
+  .usp-mini__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -786,6 +799,7 @@ b, strong { font-weight: 700; }
 }
 
 @media (max-width: 560px) {
+  .usp-mini__list { grid-template-columns: 1fr; gap: 18px; }
   .why__list,
   .values-grid { grid-template-columns: 1fr; }
 }
